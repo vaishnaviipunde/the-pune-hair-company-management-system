@@ -1,0 +1,88 @@
+/* The Pune Hair Company: design system */
+:root{
+  --bg:#FAF8F5; --card:#FFFFFF; --sand:#F2EDE4; --ink:#1C1917; --muted:#6B5E51;
+  --gold:#B8860B; --gold-2:#C59B27; --line:rgba(28,25,23,.12);
+  --booked:#15803D; --inchair:#B45309; --done:#1D4ED8; --cancel:#BE123C;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --r-sm:6px; --r-md:14px; --r-pill:999px;
+  --shadow:0 1px 0 rgba(28,25,23,.04),0 18px 40px -24px rgba(28,25,23,.28);
+  --wrap:1200px; --bar-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);
+  padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){body{padding-bottom:0}}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,7.5vw,5.6rem)}
+h2{font-size:clamp(1.9rem,4vw,3rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.section{padding:72px 0}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;
+  border-radius:var(--r-pill);border:1px solid var(--ink);background:var(--ink);color:var(--bg);
+  font:600 .92rem var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn-wa{background:#128C4A;border-color:#128C4A;color:#fff}
+.btn-wa:hover{background:#0e7a40;border-color:#0e7a40}
+.btn-sm{min-height:36px;padding:0 14px;font-size:.82rem}
+
+/* Cards, chips, inputs */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;box-shadow:var(--shadow)}
+.card-sand{background:var(--sand);border-color:transparent;box-shadow:none}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:transparent;color:var(--muted);font:500 .88rem var(--sans);cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"],.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-size:.82rem;font-weight:600;color:var(--muted)}
+.input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:#fff;font:400 1rem var(--sans);color:var(--ink)}
+.input:focus{outline:2px solid var(--gold);border-color:transparent}
+
+/* Status badges (admin + confirmations) */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);font:600 .75rem var(--sans);
+  background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.badge.booked{--c:var(--booked)} .badge.inchair{--c:var(--inchair)}
+.badge.completed{--c:var(--done)} .badge.cancelled{--c:var(--cancel)}
+
+/* Hair-length toggle: the signature control */
+.length-toggle{display:inline-grid;grid-template-columns:repeat(4,auto);gap:0;padding:4px;border-radius:var(--r-pill);
+  background:var(--sand);border:1px solid var(--line);max-width:100%;overflow-x:auto}
+.length-toggle button{border:0;background:transparent;padding:10px 18px;border-radius:var(--r-pill);
+  font:600 .85rem var(--sans);color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .25s}
+.length-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* Sticky mobile bottom bar */
+.mobile-bar{position:fixed;inset:auto 0 0 0;z-index:50;display:grid;grid-template-columns:1.2fr 1fr;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(250,248,245,.94);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.mobile-bar .btn{min-height:44px}
+@media(min-width:900px){.mobile-bar{display:none}}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(28,25,23,.5)}
+.modal.open{display:flex}
+.modal-panel{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;
+  border-radius:20px 20px 0 0;padding:26px}
+@media(min-width:700px){.modal{align-items:center}.modal-panel{border-radius:20px}}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:12px 20px;border-radius:var(--r-pill);font-size:.9rem;z-index:200}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Staff Portal | The Pune Hair Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=3"><link rel="stylesheet" href="css/admin.css?v=3"></head>
+<body class="adm">
+<div id="lock" class="lock"><div class="card"><h2>Staff Portal</h2><p class="muted">Enter your 4-digit PIN</p>
+ <input id="pin" class="input pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><div id="pinErr" class="err"></div></div></div>
+<div id="app" hidden>
+ <header class="top"><b class="logo">The Pune Hair Company</b><span id="who" class="muted"></span><button class="btn btn-ghost btn-sm" id="lockBtn">Lock</button></header>
+ <nav class="tabs wrap" id="tabs"></nav><main class="wrap" id="view"></main>
+</div>
+<div class="modal" id="wiModal"><div class="modal-panel" id="wiBody"></div></div>
+<script src="js/data.js?v=3"></script><script src="js/store.js?v=3"></script><script src="js/admin.js?v=3"></script>
+</body></html>
