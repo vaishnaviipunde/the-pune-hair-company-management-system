@@ -10,7 +10,8 @@ window.Store=(function(){
   const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
   const label=t=>{let m=toMin(t),h=Math.floor(m/60);return (h%12||12)+':'+p2(m%60)+' '+(h<12?'AM':'PM')};
   const free=(sid,date,start,mins)=>!load().some(b=>b.stylist===sid&&b.date===date&&b.status!=='cancelled'&&start<b.start+b.mins&&b.start<start+mins);
-  const sheetUrl=()=>localStorage.getItem(U)||'';
+  const DEFAULT_SHEET='https://script.google.com/macros/s/AKfycbzSZVVYk_WLAWo8O653Mtq1RVIMpbNwllmrCE_FCAta__uNgTdUHmPul3UpwXbEjlpEPA/exec';
+  const sheetUrl=()=>localStorage.getItem(U)||DEFAULT_SHEET;
 
   /* Every slot for a branch/stylist/date. Past times and overlaps are marked unavailable. */
   function slots(branchId,stylistId,date,mins){
@@ -86,5 +87,5 @@ window.Store=(function(){
   /* Clients sheet uses the script's generic upsert (keyed by id) */
   const syncClient=c=>post({action:'upsert',sheet:'Clients',payload:c});
   return{load,save,slots,add,update,pull,syncAll,syncClient,free,toMin,toTime,today,nowMin,label,sheetUrl,
-    setSheetUrl:v=>localStorage.setItem(U,v.trim())};
+    setSheetUrl:v=>v.trim()?localStorage.setItem(U,v.trim()):localStorage.removeItem(U)};
 })();
