@@ -7,6 +7,14 @@ const bn=id=>BRANCHES.find(b=>b.id===id).name,done=l=>l.filter(b=>b.status==='co
 const badge=s=>`<span class="badge ${s}">${LB[s]}</span>`;
 const chip=(on,a,v,t)=>`<button class="chip" aria-pressed="${on}" data-a="${a}" data-v="${v}">${t}</button>`;
 const digits=p=>(p||'').replace(/\D/g,'');
+const waPhone=p=>{const d=digits(p);return d.length===10?'91'+d:d};
+function guestMsg(b){
+  const o=BRANCHES.find(x=>x.id===b.branch),sv=b.services.map(s=>s.name).join(', ');
+  const dt=new Date(b.date+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+  if(b.status==='completed')return`Hi ${b.name}, thank you for visiting The Pune Hair Company (${o.name} Studio) today!\nServices: ${sv}\nTotal: ${inr(b.total)} (Booking ID: ${b.id})\nWe look forward to seeing you again soon!`;
+  if(b.status==='cancelled')return`Hi ${b.name}, your booking (${b.id}) at The Pune Hair Company, ${o.name} Studio on ${dt} at ${H.label(b.time)} has been cancelled. Let us know anytime you'd like to reschedule!`;
+  return`Hi ${b.name}, your booking at The Pune Hair Company is confirmed!\nBooking ID: ${b.id}\nService: ${sv}\nStylist: ${b.stylistName}\nDate & Time: ${dt} at ${H.label(b.time)}\nBranch: ${o.name} Studio (${o.address})\nEstimated Total: ${inr(b.total)}\n\nSee you soon!`;
+}
 function pushClient(phone){if(!phone)return;const c=done(H.load()).filter(b=>b.phone===phone);if(!c.length)return;
   H.syncClient({id:'C'+digits(phone),name:c[0].name,phone,visits:c.length,totalSpent:sum(c),lastVisitDate:c.map(b=>b.date).sort().pop(),hairFormula:J('tphc_formulas',{})[phone]||''})}
 
@@ -33,7 +41,7 @@ function today(){
    ${b.status==='booked'?`<button class="btn btn-sm" data-a="st" data-v="${b.id}|inchair">Start (In-Chair)</button>`:''}
    ${b.status==='inchair'||b.status==='booked'?`<button class="btn btn-sm" data-a="st" data-v="${b.id}|completed">Mark Completed (+${inr(b.total)})</button>`:''}
    ${b.status==='booked'||b.status==='inchair'?`<button class="btn btn-ghost btn-sm" data-a="st" data-v="${b.id}|cancelled">Cancel</button>`:''}
-   ${b.phone?`<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${digits(b.phone)}?text=${encodeURIComponent('Hi '+b.name+', this is The Pune Hair Company about your booking '+b.id+'.')}">WhatsApp Guest</a>`:''}</div></div>`;
+   ${b.phone?`<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waPhone(b.phone)}?text=${encodeURIComponent(guestMsg(b))}">WhatsApp Guest</a>`:''}</div></div>`;
   let body;
   if(A.view==='time')body=list.map(card).join('');
   else{const g={};list.forEach(b=>(g[b.stylistName]=g[b.stylistName]||[]).push(b));body=Object.keys(g).map(k=>`<div class="grp">${k}</div>`+g[k].map(card).join('')).join('')}
